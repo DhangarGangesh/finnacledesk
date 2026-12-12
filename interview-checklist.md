@@ -35,7 +35,7 @@ Some answers come from what **you** built, and some from the full FinnacleDesk y
 
 For each question, write two or three sentences in your own words, with one real number or file name from your build.
 
-1.Module 1 : The desk has four layers: the chat page UI (in ui/), the FastAPI server (main.py), the handler (handler.py), and the Gemini client (gemini_client.py). The handler receives messages and calls the AI client, which I built to retry up to 3 times with exponential backoff
+1.Module 1 : The desk has four layers: the chat page UI (in ui/), the FastAPI server (main.py), the handler (handler.py), and the Gemini client (gemini_client.py). The handler receives messages and calls the AI client, which I built to retry up to 3 times with exponential backoff.
 2.
 3.
 4.Module 1 : In gemini_client.py, the call_gemini() function tries up to 3 times with a growing wait (1 second before the second attempt, 2 seconds before the third). If all attempts fail, it raises GeminiAPIError, and the handler converts that to "I apologize, but I'm having trouble connecting right now."
