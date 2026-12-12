@@ -49,4 +49,49 @@ def call_gemini(message_text: str, system_instruction: str) -> dict:
       usage_metadata (prompt_token_count, candidates_token_count, total_token_count);
     - duration: the seconds the call took, including any retries.
     """
-    raise NotImplementedError("Module 1: fill in call_gemini()")
+    start_time = time.time()
+    
+    # Retry logic: attempt up to 3 times with exponential backoff
+    for attempt in range(3):
+        try:
+            # Create Gemini client
+            client = genai.Client(api_key=os.getenv("GEMINI_API_KEY"))
+            
+            # Call the API
+            config = types.GenerateContentConfig(system_instruction=system_instruction)
+            response = client.models.generate_content(
+                model=MODEL_NAME,
+                contents=message_text,
+                config=config
+            )
+            
+            # Extract reply text
+            reply = response.text if hasattr(response, 'text') and response.text else ""
+            
+            # Extract token counts from usage_metadata
+            usage_metadata = {
+                "input_tokens": response.usage_metadata.prompt_token_count,
+                "output_tokens": response.usage_metadata.candidates_token_count,
+                "total_tokens": response.usage_metadata.total_token_count
+            }
+            
+            # Calculate duration
+            duration = time.time() - start_time
+            
+            # Return result
+            return {
+                "reply": reply,
+                "usage_metadata": usage_metadata,
+                "duration": duration
+            }
+        
+        except Exception as e:
+            last_exception = e
+            # If this isn't the last attempt, wait before retrying
+            if attempt < 2:
+                # Wait 1 second before 2nd attempt, 2 seconds before 3rd attempt
+                wait_time = 2 ** attempt  # 1, 2
+                time.sleep(wait_time)
+            else:
+                # All attempts exhausted, raise GeminiAPIError
+                raise GeminiAPIError(f"Gemini API call failed: {str(last_exception)}")
