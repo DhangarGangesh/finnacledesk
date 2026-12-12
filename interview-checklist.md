@@ -36,10 +36,11 @@ Some answers come from what **you** built, and some from the full FinnacleDesk y
 For each question, write two or three sentences in your own words, with one real number or file name from your build.
 
 1.Module 1 : The desk has four layers: the chat page UI (in ui/), the FastAPI server (main.py), the handler (handler.py), and the Gemini client (gemini_client.py). The handler receives messages and calls the AI client, which I built to retry up to 3 times with exponential backoff.
-2.
+2.Module 2 : The system only shows rule IDs that actually exist in the search results. I tested it with FIN-099, and it correctly said the rule doesn't exist without showing any fake citations.
 3.
 4.Module 1 : In gemini_client.py, the call_gemini() function tries up to 3 times with a growing wait (1 second before the second attempt, 2 seconds before the third). If all attempts fail, it raises GeminiAPIError, and the handler converts that to "I apologize, but I'm having trouble connecting right now."
 5.Module 1 : Only the user's message text and the system instruction go to Gemini. No real employee data exists yet—Module 1 uses made-up questions. The API key stays in .env and is never logged or printed
-6.
+6.Module 2 : The handbook search uses embeddings to find the TOP_K (5) most relevant passages based on meaning. It uses a set in found_rule_ids() to quickly check valid rule IDs. Results are sorted from best to worst, with scores between 0 and 1.
 7.Module 1 : When I asked "What is FinnacleDesk?" the response showed 44 input tokens, 38 output tokens, 82 total, and took 2.48 seconds. 
-8. Module 1 : I built the call_gemini() function in Module 1.I developed FinnacleDesk module by module using Kiro, an AI-powered development environment. I worked through Requirements (defining what success means), Execution Plan (which files change), Code Generation Plan (the implementation steps), and Code and Test Run (writing code and verifying it).
+8.Module 1 : I built the call_gemini() function in Module 1. I developed FinnacleDesk module by module using Kiro, an AI-powered development environment. I worked through Requirements (defining what success means), Execution Plan (which files change), Code Generation Plan (the implementation steps), and Code and Test Run (writing code and verifying it).
+Module 2 : I implemented three functions: split_into_rules() to split the handbook into 12 rules, search() to find relevant passages, and found_rule_ids() to verify valid rule IDs. The index was built successfully, and all 6 pytest tests passed.
