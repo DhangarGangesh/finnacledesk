@@ -36,11 +36,21 @@ Some answers come from what **you** built, and some from the full FinnacleDesk y
 For each question, write two or three sentences in your own words, with one real number or file name from your build.
 
 1.Module 1 : The desk has four layers: the chat page UI (in ui/), the FastAPI server (main.py), the handler (handler.py), and the Gemini client (gemini_client.py). The handler receives messages and calls the AI client, which I built to retry up to 3 times with exponential backoff.
+Module 3a: I added the MCP layer to handle the tools. It includes mcp_runtime.py to manage MCP connections and a finnacle_mcp_server/ folder with two tools: search_handbook and get_my_expense_claims. Each message gets a fresh connection to avoid session conflicts.
+
 2.Module 2 : The system only shows rule IDs that actually exist in the search results. I tested it with FIN-099, and it correctly said the rule doesn't exist without showing any fake citations.
-3.
+
+3.Module 3a: The get_my_expense_claims tool does not take an employee ID from the user. It gets the ID from _meta.asker_id, which is controlled by the desk. I tested it with E012, and it returned only their claim (EXP-0033). This prevents users from accessing other employees' claims.
+
 4.Module 1 : In gemini_client.py, the call_gemini() function tries up to 3 times with a growing wait (1 second before the second attempt, 2 seconds before the third). If all attempts fail, it raises GeminiAPIError, and the handler converts that to "I apologize, but I'm having trouble connecting right now."
+
 5.Module 1 : Only the user's message text and the system instruction go to Gemini. No real employee data exists yet—Module 1 uses made-up questions. The API key stays in .env and is never logged or printed
+Module 3a: The claims tool gets the employee ID from _meta, which handler.py sets after verifying the employee details in employees.csv. It never takes the ID from the user's message. I tested it as E012 by asking, "What is my last claim?" and it returned only their claim, EXP-0033 worth ₹1,840. Since the tool has no employee_id input, users cannot request someone else's claims.
+
 6.Module 2 : The handbook search uses embeddings to find the TOP_K (5) most relevant passages based on meaning. It uses a set in found_rule_ids() to quickly check valid rule IDs. Results are sorted from best to worst, with scores between 0 and 1.
+
 7.Module 1 : When I asked "What is FinnacleDesk?" the response showed 44 input tokens, 38 output tokens, 82 total, and took 2.48 seconds. 
+
 8.Module 1 : I built the call_gemini() function in Module 1. I developed FinnacleDesk module by module using Kiro, an AI-powered development environment. I worked through Requirements (defining what success means), Execution Plan (which files change), Code Generation Plan (the implementation steps), and Code and Test Run (writing code and verifying it).
 Module 2 : I implemented three functions: split_into_rules() to split the handbook into 12 rules, search() to find relevant passages, and found_rule_ids() to verify valid rule IDs. The index was built successfully, and all 6 pytest tests passed.
+Module 3a: I created the get_my_expense_claims() tool in finnacle_mcp_server/tools.py. It reads expenses.csv and shows claims based on the employee ID provided through _meta. I tested it with E017 and E012, and it returned only their respective claims. All 7 tests passed, and the provided files were left unchanged.
