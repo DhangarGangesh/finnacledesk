@@ -9,7 +9,7 @@ When reading `data/expense_claims.csv`, should the tool use:
 
 **Recommended: A** - The file is small and straightforward; csv.DictReader is sufficient and already in the standard library.
 
-[Answer]:
+[Answer]:**A. Python's csv.DictReader** (simple, standard library)
 
 ---
 
@@ -22,7 +22,7 @@ If `data/expense_claims.csv` doesn't exist, the tool should:
 
 **Recommended: A** - A missing data file indicates a setup problem that should be fixed, not hidden.
 
-[Answer]:
+[Answer]:**A. Raise an error that stops the tool call**
 
 ---
 
@@ -35,7 +35,7 @@ The requirement says "newest first". The CSV has two date columns: `expense_date
 
 **Recommended: B** - Submitted date reflects when the employee took action and is more relevant to tracking claims.
 
-[Answer]:
+[Answer]:**A. expense_date** (the expense itself)
 
 ---
 
@@ -48,7 +48,7 @@ The CSV shows amounts like `650` and `4200`. Should the tool return them as:
 
 **Recommended: A** - The test file doesn't specify format, the CSV has integers, and rupee amounts in this dataset have no decimal portion.
 
-[Answer]:
+[Answer]:**A. Integers** (650, 4200)
 
 ---
 
@@ -61,7 +61,7 @@ When the tool is called, what should be logged to stderr?
 
 **Recommended: A** - Matches the existing `search_handbook` pattern and provides audit trail without noise.
 
-[Answer]:
+[Answer]:**A. Only the asker_id** ("get_my_expense_claims called by E017")
 
 ---
 
@@ -74,7 +74,7 @@ The test expects these 8 fields: claim_id, employee_id, expense_date, vendor, ca
 
 **Recommended: B** - The test checks for 8 fields but doesn't forbid extra fields. `decided_by` is useful context (shows who approved the claim).
 
-[Answer]:
+[Answer]:B. Return all 9 fields from the CSV (including decided_by)
 
 ---
 
